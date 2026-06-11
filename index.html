@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Морепродукты “Северный Трал”</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Вылов морепродуктов, переработка в готовую продукцию и выполнение заказов с планированием объемов." />
+  </head>
+  <body data-page="home">
+    <header>
+      <div class="container topbar">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong>Северный Трал</strong>
+            <span>вылов, переработка, заказы</span>
+          </div>
+        </div>
+        <nav aria-label="Навигация">
+          <a class="navlink" data-navlink data-href="index.html" href="index.html">Главная</a>
+          <a class="navlink" data-navlink data-href="production.html" href="production.html">Переработка</a>
+          <a class="navlink" data-navlink data-href="products.html" href="products.html">Продукция</a>
+          <a class="navlink" data-navlink data-href="orders.html" href="orders.html">Заказы</a>
+          <a class="navlink" data-navlink data-href="planning.html" href="planning.html">Планирование вылова</a>
+          <a class="navlink" data-navlink data-href="contact.html" href="contact.html">Контакты</a>
+          <a class="navlink" data-navlink data-href="about.html" href="about.html">О компании</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="hero">
+        <section class="hero-card">
+          <div class="hero-left">
+            <h1>Готовим морепродукты “под заказ” — от вылова до упаковки</h1>
+            <p class="lead">
+              Мы занимаемся выловом морепродуктов, их переработкой в готовую продукцию и выполнением клиентских заказов.
+              На этой странице есть форма заказов и модуль планирования объёмов вылова.
+            </p>
+            <div class="cta-row">
+              <a class="btn primary" href="orders.html">Создать заказ</a>
+              <a class="btn" href="planning.html">Сформировать план вылова</a>
+              <a class="btn" href="production.html">Как устроена переработка</a>
+            </div>
+            <div class="section">
+              <div class="card">
+                <h3>Что делает модуль планирования</h3>
+                <p class="muted" style="margin:0;">
+                  По датам доставки заказов система рассчитывает потребность в сырье с учётом потерь на переработку
+                  и подсказывает общий объём вылова на выбранный месяц.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="hero-card">
+          <div class="hero-right">
+            <div class="stat-grid">
+              <div class="stat">
+                <strong>Вылов</strong>
+                <span>планирование объёмов по заказам</span>
+              </div>
+              <div class="stat">
+                <strong>Переработка</strong>
+                <span>сортировка, обработка, упаковка</span>
+              </div>
+              <div class="stat">
+                <strong>Заказы</strong>
+                <span>учёт статусов и дат доставки</span>
+              </div>
+              <div class="stat">
+                <strong>Интерактивные данные</strong>
+                <span>данные сохраняются в браузере</span>
+              </div>
+            </div>
+            <div class="section">
+              <div class="card">
+                <h3>Как пройти практику</h3>
+                <p class="muted" style="margin:0;">
+                  1) Откройте раздел <b>«Заказы»</b> и создайте 2–3 заявки. 2) Перейдите в
+                  <b>«Планирование вылова»</b> и нажмите <b>«Сформировать план по заказам»</b>.
+                  3) Проверьте лимиты и при необходимости отредактируйте цифры вручную.
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="foot-grid">
+          <div class="footer-meta">
+            <div class="kpi"><strong>Северный Трал</strong></div>
+            <div class="kpi">Вылов морепродуктов • Переработка • Исполнение заказов</div>
+            <div class="kpi">Санкт‑Петербург</div>
+          </div>
+
+          <div>
+            <h4>Быстрые ссылки</h4>
+            <div class="footer-links">
+              <a href="products.html">Продукция</a>
+              <a href="production.html">Переработка</a>
+              <a href="orders.html">Заказы</a>
+              <a href="planning.html">Планирование вылова</a>
+              <a href="contact.html">Контакты</a>
+              <a href="about.html">О компании</a>
+            </div>
+            <div class="hint" style="margin-top:12px;">
+              Тел.: <a href="tel:+78121234567"><b>+7 (812) 123‑45‑67</b></a> · Email:
+              <a href="mailto:sales@severny-tral.example"><b>sales@severny-tral.example</b></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="kpi">© <span id="year"></span> Северный Трал. Все права защищены.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
+

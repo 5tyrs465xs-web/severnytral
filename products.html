@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Продукция — Северный Трал</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Виды готовой продукции из морепродуктов." />
+  </head>
+  <body data-page="products">
+    <header>
+      <div class="container topbar">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong>Северный Трал</strong>
+            <span>вылов, переработка, заказы</span>
+          </div>
+        </div>
+        <nav aria-label="Навигация">
+          <a class="navlink" data-navlink data-href="index.html" href="index.html">Главная</a>
+          <a class="navlink" data-navlink data-href="production.html" href="production.html">Переработка</a>
+          <a class="navlink" data-navlink data-href="products.html" href="products.html">Продукция</a>
+          <a class="navlink" data-navlink data-href="orders.html" href="orders.html">Заказы</a>
+          <a class="navlink" data-navlink data-href="planning.html" href="planning.html">Планирование вылова</a>
+          <a class="navlink" data-navlink data-href="contact.html" href="contact.html">Контакты</a>
+          <a class="navlink" data-navlink data-href="about.html" href="about.html">О компании</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="section">
+        <h2>Готовая продукция</h2>
+        <p class="muted" style="margin-top:0;">
+          Ассортимент подбирается под формат заказов: заморозка, фасовка, термообработка. Ниже — примеры категорий.
+        </p>
+      </div>
+
+      <div class="grid-3 section">
+        <div class="card">
+          <h3>Замороженные морепродукты</h3>
+          <div class="muted">Фасовка по весу, быстрый холод, подходящий срок хранения.</div>
+          <div class="hint">Источники сырья: мидии, кальмар, креветка, рыба.</div>
+        </div>
+        <div class="card">
+          <h3>Очищенные/разделанные продукты</h3>
+          <div class="muted">Подготовка сырья под дальнейшее приготовление или промышленное использование.</div>
+          <div class="hint">Источники сырья: кальмар и рыба чаще всего.</div>
+        </div>
+        <div class="card">
+          <h3>Термообработанные позиции</h3>
+          <div class="muted">Варка/запекание/пастеризация по технологическим картам.</div>
+          <div class="hint">Источники сырья: мидии и креветка.</div>
+        </div>
+        <div class="card">
+          <h3>Смеси для HoReCa</h3>
+          <div class="muted">Согласованные составы под меню кафе/ресторана.</div>
+          <div class="hint">Подбирается под заказы.</div>
+        </div>
+        <div class="card">
+          <h3>Сырьевая продукция (полуфабрикаты)</h3>
+          <div class="muted">Фасовка без финальной обработки.</div>
+          <div class="hint">Подходит для производств-партнёров.</div>
+        </div>
+        <div class="card">
+          <h3>Порционная фасовка</h3>
+          <div class="muted">Упаковка под розницу и маркетплейсы.</div>
+          <div class="hint">Можно менять формат под клиента.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="panel">
+          <h3 style="margin-top:0;">Как оформить заказ</h3>
+          <p class="muted" style="margin:0;">
+            Перейдите на страницу <a href="orders.html"><b>«Заказы»</b></a>, выберите вид морепродукта, количество (тонн) и дату доставки.
+            Затем в <a href="planning.html"><b>«Планирование вылова»</b></a> можно автоматически рассчитать объёмы вылова под этот спрос.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="foot-grid">
+          <div class="footer-meta">
+            <div class="kpi"><strong>Северный Трал</strong></div>
+            <div class="kpi">Готовая продукция из морепродуктов: фасовка, заморозка, термообработка</div>
+            <div class="kpi">Форматы под заказ клиента</div>
+          </div>
+
+          <div>
+            <h4>Быстрые ссылки</h4>
+            <div class="footer-links">
+              <a href="products.html">Продукция</a>
+              <a href="orders.html">Заказы</a>
+              <a href="planning.html">Планирование вылова</a>
+              <a href="production.html">Переработка</a>
+              <a href="contact.html">Контакты</a>
+              <a href="index.html">Главная</a>
+            </div>
+            <div class="hint" style="margin-top:12px;">
+              Тел.: <a href="tel:+78121234567"><b>+7 (812) 123‑45‑67</b></a> · Email:
+              <a href="mailto:sales@severny-tral.example"><b>sales@severny-tral.example</b></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="kpi">© <span id="year"></span> Северный Трал.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
+

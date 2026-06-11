@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Вход — Северный Трал</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Вход в личный кабинет и админ-панель." />
+  </head>
+  <body data-page="login">
+    <header>
+      <div class="container topbar">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong>Северный Трал</strong>
+            <span>вылов, переработка, заказы</span>
+          </div>
+        </div>
+        <nav aria-label="Навигация">
+          <a class="navlink" data-navlink data-href="index.html" href="index.html">Главная</a>
+          <a class="navlink" data-navlink data-href="production.html" href="production.html">Переработка</a>
+          <a class="navlink" data-navlink data-href="products.html" href="products.html">Продукция</a>
+          <a class="navlink" data-navlink data-href="orders.html" href="orders.html">Заказы</a>
+          <a class="navlink" data-navlink data-href="planning.html" href="planning.html">Планирование вылова</a>
+          <a class="navlink" data-navlink data-href="contact.html" href="contact.html">Контакты</a>
+          <a class="navlink" data-navlink data-href="about.html" href="about.html">О компании</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="section">
+        <h2>Вход</h2>
+        <p class="muted" style="margin-top:0;">
+          Администратор после входа получает доступ к панели управления данными сайта. Обычные пользователи могут входить
+          для будущих функций личного кабинета.
+        </p>
+      </div>
+
+      <div class="panel auth-form">
+        <h3 style="margin-top:0;">Учётная запись</h3>
+        <form id="loginForm">
+          <label>
+            Email
+            <input type="email" name="email" autocomplete="username" required />
+          </label>
+          <label>
+            Пароль
+            <input type="password" name="password" autocomplete="current-password" required />
+          </label>
+          <div class="actions-right" style="justify-content:flex-start;">
+            <button class="btn primary" type="submit">Войти</button>
+            <a class="btn" href="register.html">Регистрация</a>
+          </div>
+          <div class="hint" id="loginHint" style="color: var(--danger);"></div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="kpi">© <span id="year"></span> Северный Трал.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

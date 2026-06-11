@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Админ-панель — Северный Трал</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Управление заказами, сообщениями и планом вылова." />
+  </head>
+  <body data-page="admin">
+    <header>
+      <div class="container topbar">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong>Северный Трал</strong>
+            <span>вылов, переработка, заказы</span>
+          </div>
+        </div>
+        <nav aria-label="Навигация">
+          <a class="navlink" data-navlink data-href="index.html" href="index.html">Главная</a>
+          <a class="navlink" data-navlink data-href="production.html" href="production.html">Переработка</a>
+          <a class="navlink" data-navlink data-href="products.html" href="products.html">Продукция</a>
+          <a class="navlink" data-navlink data-href="orders.html" href="orders.html">Заказы</a>
+          <a class="navlink" data-navlink data-href="planning.html" href="planning.html">Планирование вылова</a>
+          <a class="navlink" data-navlink data-href="contact.html" href="contact.html">Контакты</a>
+          <a class="navlink" data-navlink data-href="about.html" href="about.html">О компании</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="section">
+        <h2>Админ-панель</h2>
+        <p class="muted" style="margin-top:0;">
+          Вошли как <strong id="adminWho">…</strong>. Управление планом вылова (только здесь), сообщениями «Контакты» и заказами.
+          Публичный просмотр плана — на странице <a href="planning.html"><b>«Планирование вылова»</b></a>.
+        </p>
+        <div class="inline" style="margin-top:12px;">
+          <button class="btn primary" type="button" id="adminRefresh">Обновить данные</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="panel">
+          <h3 style="margin-top:0;">План вылова</h3>
+          <p class="muted" style="margin-top:0;">
+            Сохранённые объёмы видны всем на «Планирование вылова». Редактирование и запись в базу доступны только в этой
+            панели.
+          </p>
+          <div class="row" style="margin-top:12px;">
+            <label>
+              Месяц
+              <select id="adminPlanMonth">
+                <option value="2026-01">Январь 2026</option>
+                <option value="2026-02">Февраль 2026</option>
+                <option value="2026-03">Март 2026</option>
+                <option value="2026-04">Апрель 2026</option>
+                <option value="2026-05">Май 2026</option>
+                <option value="2026-06">Июнь 2026</option>
+                <option value="2026-07">Июль 2026</option>
+                <option value="2026-08">Август 2026</option>
+                <option value="2026-09">Сентябрь 2026</option>
+                <option value="2026-10">Октябрь 2026</option>
+                <option value="2026-11">Ноябрь 2026</option>
+                <option value="2026-12">Декабрь 2026</option>
+              </select>
+            </label>
+          </div>
+          <div class="section">
+            <div class="actions-right" style="justify-content:flex-start;">
+              <button class="btn" type="button" id="adminPlanBuildFromOrders">Сформировать по заказам</button>
+              <button class="btn primary" type="button" id="adminPlanSave">Сохранить план</button>
+              <button class="btn" type="button" id="adminPlanClear">Очистить</button>
+            </div>
+          </div>
+          <div class="section">
+            <table aria-label="План вылова по видам">
+              <thead>
+                <tr>
+                  <th>Вид морепродукта</th>
+                  <th>План вылова (тонн)</th>
+                </tr>
+              </thead>
+              <tbody id="adminPlanTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="panel">
+          <h3 style="margin-top:0;">Сообщения обратной связи</h3>
+          <div class="hint" style="margin-bottom:12px;">Записи из формы на странице «Контакты».</div>
+          <table aria-label="Сообщения">
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Имя</th>
+                <th>Контакт</th>
+                <th>Тема</th>
+                <th>Сообщение</th>
+              </tr>
+            </thead>
+            <tbody id="adminMessagesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="panel">
+          <div class="inline" style="justify-content:space-between; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
+            <h3 style="margin:0;">Заказы</h3>
+            <button class="btn" type="button" id="adminPurgeOrders">Очистить все заказы</button>
+          </div>
+          <table aria-label="Заказы">
+            <thead>
+              <tr>
+                <th>Клиент</th>
+                <th>Контакты</th>
+                <th>Вид</th>
+                <th>Кол-во (т)</th>
+                <th>Доставка</th>
+                <th>Статус</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="kpi">© <span id="year"></span> Северный Трал.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

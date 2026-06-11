@@ -1,0 +1,30 @@
+Сайт для MAMP (Apache + PHP + MySQL)
+====================================
+
+1) Запустите MAMP (Start Servers).
+
+2) Создайте базу и таблицы:
+   - Откройте http://localhost:8888/phpMyAdmin/ (порт может отличаться).
+   - Вкладка «Импорт» → выберите database/schema.sql → Вперёд.
+
+3) Если MySQL не на порту 8889 или пароль не root — отредактируйте api/config.php
+   (DB_PORT, DB_PASS). В MAMP иногда включают «стандартные порты»: тогда порт 3306.
+
+4) Скопируйте эту папку в htdocs:
+   ./deploy-to-mamp.sh
+   или вручную: весь каталог severny-tral-mamp → /Applications/MAMP/htdocs/severny-tral
+
+5) В браузере: http://localhost:8888/severny-tral/orders.html
+   (если Apache у вас на другом порту — замените 8888).
+
+6) Авторизация и админ-панель:
+   - Один раз откройте http://localhost:8888/severny-tral/api/setup_auth.php
+     (создаст таблицу users при необходимости и учётную запись администратора).
+   - Логин администратора по умолчанию: admin@severny-tral.example / admin123
+   - Вход: http://localhost:8888/severny-tral/login.html
+   - Админ-панель: http://localhost:8888/severny-tral/admin.html
+
+   Изменение статусов заказов, удаление заказов, сохранение плана вылова (в админ-панели) и просмотр сообщений
+   «Контакты» доступны только после входа администратора. Страница «Планирование вылова» показывает сохранённый план всем.
+
+Проверка БД: http://localhost:8888/severny-tral/api/health.php

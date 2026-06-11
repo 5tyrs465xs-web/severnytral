@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Планирование вылова — Северный Трал</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Планирование объёмов вылова по заказам клиентов с учётом потерь на переработку." />
+  </head>
+  <body data-page="planning">
+    <header>
+      <div class="container topbar">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong>Северный Трал</strong>
+            <span>вылов, переработка, заказы</span>
+          </div>
+        </div>
+        <nav aria-label="Навигация">
+          <a class="navlink" data-navlink data-href="index.html" href="index.html">Главная</a>
+          <a class="navlink" data-navlink data-href="production.html" href="production.html">Переработка</a>
+          <a class="navlink" data-navlink data-href="products.html" href="products.html">Продукция</a>
+          <a class="navlink" data-navlink data-href="orders.html" href="orders.html">Заказы</a>
+          <a class="navlink" data-navlink data-href="planning.html" href="planning.html">Планирование вылова</a>
+          <a class="navlink" data-navlink data-href="contact.html" href="contact.html">Контакты</a>
+          <a class="navlink" data-navlink data-href="about.html" href="about.html">О компании</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="section">
+        <h2>Планирование вылова</h2>
+        <p class="muted" style="margin-top:0;">
+          Выберите месяц и посмотрите утверждённый план вылова и расчёты к заказам. Сформировать черновик по заказам можно
+          ниже; зафиксировать план в системе может только администратор — в разделе «Админ-панель».
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="row">
+          <label>
+            Месяц планирования
+            <select id="planMonth">
+              <option value="2026-01">Январь 2026</option>
+              <option value="2026-02">Февраль 2026</option>
+              <option value="2026-03">Март 2026</option>
+              <option value="2026-04">Апрель 2026</option>
+              <option value="2026-05">Май 2026</option>
+              <option value="2026-06">Июнь 2026</option>
+              <option value="2026-07">Июль 2026</option>
+              <option value="2026-08">Август 2026</option>
+              <option value="2026-09">Сентябрь 2026</option>
+              <option value="2026-10">Октябрь 2026</option>
+              <option value="2026-11">Ноябрь 2026</option>
+              <option value="2026-12">Декабрь 2026</option>
+            </select>
+            <div class="hint">Доступен диапазон 2026 года.</div>
+          </label>
+
+          <div>
+            <div class="inline" style="justify-content:space-between;">
+              <span class="badge" id="summaryBadge">—</span>
+              <div class="kpi">
+                <div>Потери переработки: <strong>12%</strong></div>
+                <div>Лимиты (учебно): <strong>320 т вылова</strong>, <strong>280 т переработки</strong></div>
+              </div>
+            </div>
+            <div class="hint" id="planAdminHint"></div>
+            <div class="section" style="margin-top:14px;">
+              <div class="grid-3">
+                <div class="card">
+                  <h3 style="margin-bottom:6px;">Запланировано вылова</h3>
+                  <div><span id="summaryPlannedCatch" class="muted">—</span></div>
+                </div>
+                <div class="card">
+                  <h3 style="margin-bottom:6px;">Готовый продукт (оценка)</h3>
+                  <div><span id="summaryReadyProduced" class="muted">—</span></div>
+                </div>
+                <div class="card">
+                  <h3 style="margin-bottom:6px;">Потребность по заказам</h3>
+                  <div><span id="summaryDemandFromOrders" class="muted">—</span></div>
+                </div>
+              </div>
+              <div class="hint">Расчёт: готовое = вылов * (1 - потери).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="actions-right">
+            <button class="btn primary" id="planBuildFromOrders" type="button">Сформировать черновик по заказам</button>
+          </div>
+          <div class="hint" style="margin-top:10px;">
+            Черновик не сохраняется автоматически. Чтобы записать план для всех пользователей, администратору нужно открыть
+            <a href="admin.html"><b>«Админ-панель»</b></a>.
+          </div>
+        </div>
+
+        <div class="section">
+          <table aria-label="План вылова по видам морепродуктов">
+            <thead>
+              <tr>
+                <th>Вид морепродукта</th>
+                <th>План вылова (тонн)</th>
+              </tr>
+            </thead>
+            <tbody id="planTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="foot-grid">
+          <div class="footer-meta">
+            <div class="kpi"><strong>Северный Трал</strong></div>
+            <div class="kpi">Планирование объёмов вылова по заказам</div>
+            <div class="kpi">Оценка готового продукта с учётом потерь переработки</div>
+          </div>
+
+          <div>
+            <h4>Быстрые ссылки</h4>
+            <div class="footer-links">
+              <a href="planning.html">Планирование вылова</a>
+              <a href="orders.html">Заказы</a>
+              <a href="production.html">Переработка</a>
+              <a href="products.html">Продукция</a>
+              <a href="contact.html">Контакты</a>
+              <a href="index.html">Главная</a>
+            </div>
+            <div class="hint" style="margin-top:12px;">
+              Тел.: <a href="tel:+78121234567"><b>+7 (812) 123‑45‑67</b></a> · Email:
+              <a href="mailto:sales@severny-tral.example"><b>sales@severny-tral.example</b></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="kpi">© <span id="year"></span> Северный Трал.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
+

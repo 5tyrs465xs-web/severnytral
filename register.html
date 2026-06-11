@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Регистрация — Северный Трал</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Регистрация пользователя на сайте." />
+  </head>
+  <body data-page="register">
+    <header>
+      <div class="container topbar">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong>Северный Трал</strong>
+            <span>вылов, переработка, заказы</span>
+          </div>
+        </div>
+        <nav aria-label="Навигация">
+          <a class="navlink" data-navlink data-href="index.html" href="index.html">Главная</a>
+          <a class="navlink" data-navlink data-href="production.html" href="production.html">Переработка</a>
+          <a class="navlink" data-navlink data-href="products.html" href="products.html">Продукция</a>
+          <a class="navlink" data-navlink data-href="orders.html" href="orders.html">Заказы</a>
+          <a class="navlink" data-navlink data-href="planning.html" href="planning.html">Планирование вылова</a>
+          <a class="navlink" data-navlink data-href="contact.html" href="contact.html">Контакты</a>
+          <a class="navlink" data-navlink data-href="about.html" href="about.html">О компании</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="section">
+        <h2>Регистрация</h2>
+        <p class="muted" style="margin-top:0;">
+          Создаётся учётная запись с ролью «пользователь». Роль администратора назначается отдельно (учебный проект —
+          через БД или начальный setup).
+        </p>
+      </div>
+
+      <div class="panel auth-form">
+        <h3 style="margin-top:0;">Новый пользователь</h3>
+        <form id="registerForm">
+          <label>
+            Email
+            <input type="email" name="email" autocomplete="username" required />
+          </label>
+          <label>
+            Пароль (не короче 6 символов)
+            <input type="password" name="password" autocomplete="new-password" minlength="6" required />
+          </label>
+          <div class="actions-right" style="justify-content:flex-start;">
+            <button class="btn primary" type="submit">Зарегистрироваться</button>
+            <a class="btn" href="login.html">Уже есть аккаунт</a>
+          </div>
+          <div class="hint" id="registerHint" style="color: var(--danger);"></div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <div class="kpi">© <span id="year"></span> Северный Трал.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

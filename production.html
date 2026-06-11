@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Переработка — Северный Трал</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Описание процесса переработки морепродуктов в готовую продукцию." />
+  </head>
+  <body data-page="production">
+    <header>
+      <div class="container topbar">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true"></div>
+          <div class="brand-title">
+            <strong>Северный Трал</strong>
+            <span>вылов, переработка, заказы</span>
+          </div>
+        </div>
+        <nav aria-label="Навигация">
+          <a class="navlink" data-navlink data-href="index.html" href="index.html">Главная</a>
+          <a class="navlink" data-navlink data-href="production.html" href="production.html">Переработка</a>
+          <a class="navlink" data-navlink data-href="products.html" href="products.html">Продукция</a>
+          <a class="navlink" data-navlink data-href="orders.html" href="orders.html">Заказы</a>
+          <a class="navlink" data-navlink data-href="planning.html" href="planning.html">Планирование вылова</a>
+          <a class="navlink" data-navlink data-href="contact.html" href="contact.html">Контакты</a>
+          <a class="navlink" data-navlink data-href="about.html" href="about.html">О компании</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="section">
+        <h2>Переработка и контроль качества</h2>
+        <p class="muted" style="margin-top:0;">
+          Мы превращаем сырьё в готовую продукцию: от сортировки и подготовки до упаковки и отгрузки.
+          Для учебной версии процесс описан наглядно, без сложной производственной модели.
+        </p>
+      </div>
+
+      <div class="grid-3 section">
+        <div class="card">
+          <h3>1. Приёмка сырья</h3>
+          <div class="muted">
+            Температурный контроль, первичная сортировка по виду и размеру, фиксация партии.
+          </div>
+        </div>
+        <div class="card">
+          <h3>2. Подготовка</h3>
+          <div class="muted">
+            Очистка, охлаждение, разделка. Параллельно ведётся учёт расхода и потерь.
+          </div>
+        </div>
+        <div class="card">
+          <h3>3. Переработка</h3>
+          <div class="muted">
+            Обработка по ТУ: заморозка, фасовка, термообработка (в зависимости от продукта).
+          </div>
+        </div>
+        <div class="card">
+          <h3>4. Упаковка</h3>
+          <div class="muted">
+            Маркировка, подбор форматов упаковки под требования клиента.
+          </div>
+        </div>
+        <div class="card">
+          <h3>5. Контроль качества</h3>
+          <div class="muted">
+            Проверка показателей партии и соответствия заказам по составу/весу/дате.
+          </div>
+        </div>
+        <div class="card">
+          <h3>6. Отгрузка</h3>
+          <div class="muted">
+            Подготовка к доставке, сверка с планом вылова и статусом заказов.
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="panel">
+          <h3 style="margin-top:0;">Связь переработки и планирования вылова</h3>
+          <p class="muted" style="margin:0;">
+            В учебной логике план вылова формируется из потребности по датам доставки заказов.
+            Затем применяется коэффициент потерь на переработку, чтобы “сырья на входе” хватило на “готовый продукт”.
+          </p>
+          <div class="hint" style="margin-top:10px;">
+            Откройте <a href="planning.html"><b>Планирование вылова</b></a> и нажмите кнопку “Сформировать план по заказам”.
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="foot-grid">
+          <div class="footer-meta">
+            <div class="kpi"><strong>Северный Трал</strong></div>
+            <div class="kpi">Производственный цикл: приёмка → подготовка → переработка → упаковка</div>
+            <div class="kpi">Контроль качества и отгрузка под заказ</div>
+          </div>
+
+          <div>
+            <h4>Быстрые ссылки</h4>
+            <div class="footer-links">
+              <a href="production.html">Переработка</a>
+              <a href="products.html">Продукция</a>
+              <a href="orders.html">Заказы</a>
+              <a href="planning.html">Планирование вылова</a>
+              <a href="contact.html">Контакты</a>
+              <a href="index.html">Главная</a>
+            </div>
+            <div class="hint" style="margin-top:12px;">
+              Тел.: <a href="tel:+78121234567"><b>+7 (812) 123‑45‑67</b></a> · Email:
+              <a href="mailto:sales@severny-tral.example"><b>sales@severny-tral.example</b></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="kpi">© <span id="year"></span> Северный Трал.</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
+
